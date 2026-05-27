@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoGuessr Location Detector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      background: #080a0e;
+      color: #d4f5e8;
+      font-family: 'SF Mono', 'Fira Mono', 'Consolas', monospace;
+      font-size: 11px;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 14px 16px 12px;
+      background: rgba(0,230,130,0.06);
+      border-bottom: 1px solid rgba(0,230,130,0.15);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .icon {
+      color: #00e682;
+      font-size: 18px;
+    }
+
+    h1 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #00e682;
+    }
+
+    .subtitle {
+      font-size: 9px;
+      color: rgba(212,245,232,0.4);
+      letter-spacing: 0.06em;
+      margin-left: 26px;
+    }
+
+    .section {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0,230,130,0.08);
+    }
+
+    .section-title {
+      font-size: 8px;
+      letter-spacing: 0.15em;
+      color: rgba(212,245,232,0.35);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+    }
+
+    .info-label {
+      color: rgba(212,245,232,0.45);
+      font-size: 10px;
+    }
+
+    .info-val {
+      color: #00e682;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .shortcut {
+      display: inline-block;
+      background: rgba(0,230,130,0.1);
+      border: 1px solid rgba(0,230,130,0.25);
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 10px;
+      color: rgba(0,230,130,0.8);
+    }
+
+    .desc {
+      font-size: 10px;
+      color: rgba(212,245,232,0.5);
+      line-height: 1.6;
+    }
+
+    .footer {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-note {
+      font-size: 9px;
+      color: rgba(212,245,232,0.2);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00e682;
+      box-shadow: 0 0 6px #00e682;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    a {
+      color: rgba(0,230,130,0.7);
+      text-decoration: none;
+    }
+    a:hover { color: #00e682; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-top">
+      <span class="icon">◈</span>
+      <h1>LOCATION DETECTOR</h1>
+    </div>
+    <div class="subtitle">GEOGUESSR REALTIME TRACKER</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">CARA PAKAI</div>
+    <p class="desc">
+      Buka game GeoGuessr, overlay HUD akan muncul otomatis di pojok kanan atas layar. Koordinat dan lokasi terdeteksi secara realtime.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">FITUR</div>
+    <div class="info-row">
+      <span class="info-label">Koordinat (Lat/Lng)</span>
+      <span class="info-val">✓</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Nama negara/wilayah</span>
+      <span class="info-val">✓</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Link Google Maps</span>
+      <span class="info-val">✓</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Riwayat ronde</span>
+      <span class="info-val">✓</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Copy koordinat</span>
+      <span class="info-val">✓</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SHORTCUT</div>
+    <div class="info-row">
+      <span class="info-label">Toggle overlay</span>
+      <span class="shortcut">Alt + G</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Drag overlay</span>
+      <span class="info-label" style="color:#d4f5e8">Klik & tahan header</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-note">Active on geoguessr.com</span>
+    <span class="status-dot"></span>
+  </div>
+</body>
+</html>

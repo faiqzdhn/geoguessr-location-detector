@@ -1,0 +1,335 @@
+/* ───────────────────────────────────────────────
+   GeoGuessr Location Detector — Overlay Styles
+   Aesthetic: Tactical Dark HUD / Terminal
+──────────────────────────────────────────────── */
+
+#geo-detector-hud {
+  --bg: rgba(8, 10, 14, 0.92);
+  --bg-header: rgba(0, 230, 130, 0.08);
+  --border: rgba(0, 230, 130, 0.25);
+  --accent: #00e682;
+  --accent-dim: rgba(0, 230, 130, 0.5);
+  --text: #d4f5e8;
+  --text-dim: rgba(212, 245, 232, 0.45);
+  --red: #ff4d6a;
+  --font-mono: 'SF Mono', 'Fira Mono', 'Consolas', 'Courier New', monospace;
+  --font-label: 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  z-index: 2147483647;
+  width: 270px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgba(0,230,130,0.06),
+    0 8px 32px rgba(0,0,0,0.6),
+    0 0 40px rgba(0,230,130,0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  user-select: none;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Scan line effect */
+#geo-detector-hud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,230,130,0.015) 2px,
+    rgba(0,230,130,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+.gd-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.gd-icon {
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1;
+  animation: gd-pulse 3s ease-in-out infinite;
+}
+
+@keyframes gd-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.gd-title {
+  flex: 1;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--accent-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.gd-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.gd-btn {
+  background: transparent;
+  border: 1px solid rgba(0,230,130,0.2);
+  color: var(--text-dim);
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  transition: all 0.15s;
+}
+.gd-btn:hover {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+  background: rgba(0,230,130,0.08);
+}
+
+/* ── Body ── */
+.gd-body {
+  padding: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Status row ── */
+.gd-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.gd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gd-dot.idle {
+  background: rgba(212, 245, 232, 0.25);
+}
+
+.gd-dot.loading {
+  background: #f5a623;
+  animation: gd-blink 0.8s step-start infinite;
+}
+
+.gd-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: gd-blink 2s ease-in-out infinite;
+}
+
+@keyframes gd-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Coordinates ── */
+.gd-coords {
+  background: rgba(0,230,130,0.04);
+  border: 1px solid rgba(0,230,130,0.12);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.gd-coord-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.gd-label {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.gd-value {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gd-divider {
+  height: 1px;
+  background: rgba(0,230,130,0.1);
+  margin: 5px 0;
+}
+
+.gd-location-row {
+  align-items: center;
+}
+
+.gd-location {
+  font-size: 11px;
+  color: var(--text);
+  font-family: var(--font-label);
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+/* ── Action buttons ── */
+.gd-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.gd-action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  background: rgba(0,230,130,0.06);
+  border: 1px solid rgba(0,230,130,0.2);
+  border-radius: 4px;
+  color: var(--accent-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+
+.gd-action-btn:hover {
+  background: rgba(0,230,130,0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ── History ── */
+.gd-history {
+  border-top: 1px solid rgba(0,230,130,0.1);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.gd-history-title {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.gd-history-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.12s;
+  cursor: pointer;
+}
+
+.gd-history-item:hover {
+  background: rgba(0,230,130,0.07);
+}
+
+.gd-history-num {
+  font-size: 8px;
+  color: var(--accent-dim);
+  width: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gd-history-loc {
+  flex: 1;
+  font-size: 10px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-label);
+}
+
+.gd-history-coords {
+  font-size: 8px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* ── Source tag ── */
+.gd-source {
+  font-size: 8px;
+  color: rgba(212,245,232,0.2);
+  text-align: right;
+  margin-top: 4px;
+  letter-spacing: 0.08em;
+}
+
+/* ── Badge (collapsed state) ── */
+#geo-detector-badge {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  z-index: 2147483647;
+  width: 36px;
+  height: 36px;
+  background: rgba(8,10,14,0.9);
+  border: 1px solid rgba(0,230,130,0.3);
+  border-radius: 50%;
+  color: #00e682;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(0,230,130,0.15);
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+#geo-detector-badge:hover {
+  border-color: #00e682;
+  box-shadow: 0 0 20px rgba(0,230,130,0.35);
+  transform: scale(1.1);
+}

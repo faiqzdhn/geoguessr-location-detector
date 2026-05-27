@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "GeoGuessr Location Detector",
+  "version": "1.0.0",
+  "description": "Deteksi lokasi GeoGuessr secara realtime — koordinat, negara, dan peta langsung di overlay.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.geoguessr.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.geoguessr.com/*"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GeoGuessr Location Detector"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://www.geoguessr.com/*"]
+    }
+  ]
+}
